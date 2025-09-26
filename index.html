@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid - Calculator</title>
+</head>
+<style>
+    body {
+        background-color: rgb(212, 210, 212);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .container {
+        background-color: white;
+        height: 70vh;
+        width: 350px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(6, 1fr);
+        gap: 1rem;
+        padding: 25px;
+        border-radius: 20px;
+    }
+    #display {
+        grid-column: span 4;
+        background: #f1ebeb;
+        font-size: 2rem;
+        text-align: end;
+        padding-right: 20px;
+        padding-top: 10px;
+    }
+    .c{
+        grid-column: span 2;
+    }
+    #plus {
+        grid-row: span 2;
+    }
+    #zero {
+        grid-column: span 2;
+    }
+    .operators {
+        background-color: gold;
+    }
+    button {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 7px 7px 5px gray;
+        font-size: larger;
+    }
+    button:hover {
+        background-color: gold;
+        transform: scale(1.1);
+        font-weight: 900;
+        cursor: pointer;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div id="display">0</div>
+        <button onclick="clearBtn()" class="c">C</button>
+        <button class="operators" onclick="pressVal('/')">/</button>
+        <button class="operators" onclick="pressVal('*')">*</button>
+        <button onclick="pressVal('7')">7</button>
+        <button onclick="pressVal('8')">8</button>
+        <button onclick="pressVal('9')">9</button>
+        <button class="operators" onclick="pressVal('-')">-</button>
+        <button onclick="pressVal('4')">4</button>
+        <button onclick="pressVal('5')">5</button>
+        <button onclick="pressVal('6')">6</button>
+        <button id="plus" class="operators" onclick="pressVal('+')">+</button>
+        <button onclick="pressVal('1')">1</button>
+        <button onclick="pressVal('2')">2</button>
+        <button onclick="pressVal('3')">3</button>
+        <button id="zero" onclick="pressVal('0')">0</button>
+        <button onclick="pressVal('.')">.</button>
+        <button class="operators" onclick="calculate()">=</button>
+    </div>
+
+
+
+    <script src="/calculate.js"></script>
+</body>
+
+</html>
